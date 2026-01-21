@@ -1,15 +1,17 @@
-import { Link } from "react-router-dom";
+import { Card, Col } from "react-bootstrap";
 
 function MovieCard({ movie }) {
   return (
-    <div style={{ border: "1px solid #ccc", padding: "10px", margin: "10px", textAlign: "center", width: "200px" }}>
-      <img src={movie.posterURL} alt={movie.title} style={{ width: "100%" }} />
-      <h3>{movie.title}</h3>
-      <p>Rating: {movie.rating} ⭐</p>
-      <Link to={`/movie/${movie.id}`}>
-        <button>Voir détails</button>
-      </Link>
-    </div>
+    <Col md={4} className="mb-4">
+      <Card className="h-100 shadow">
+        <Card.Img variant="top" src={movie.posterURL} height="350" />
+        <Card.Body>
+          <Card.Title>{movie.title}</Card.Title>
+          <Card.Text>{movie.description}</Card.Text>
+          <Card.Text>⭐ {movie.rating}</Card.Text>
+        </Card.Body>
+      </Card>
+    </Col>
   );
 }
 

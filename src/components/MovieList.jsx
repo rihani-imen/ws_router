@@ -1,13 +1,14 @@
-import { moviesData } from "../moviesData";
-import MovieCard from "../components/MovieCard";
+import { Row } from "react-bootstrap";
 
-function MovieList() {
+import MovieCard from "./MovieCard";
+
+function MovieList({ movies }) {
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center" }}>
-      {moviesData.map(movie => (
-        <MovieCard key={movie.id} movie={movie} />
+    <Row className="mt-4">
+      {movies.map((movie, index) => (
+        <MovieCard key={index} movie={movie} />
       ))}
-    </div>
+    </Row>
   );
 }
 
